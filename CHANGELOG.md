@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-22
+
 ### Added
 
 - Provider for Bazarr, configured with `endpoint` and `api_key` or the `BAZARR_ENDPOINT` and `BAZARR_API_KEY` environment variables. It warns when the server runs another Bazarr version than the one the release supports.
@@ -16,3 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `bazarr_series_language_profile` and `bazarr_movie_language_profile`: the language profile of a series or movie.
 - `bazarr_notification`: one notification service and its URL.
 - Releases that follow Bazarr: each new Bazarr release gets a provider release with its new settings, once the acceptance tests pass on it.
+
+### Changed
+
+- Supports Bazarr 1.6.3 (the version tested in CI).
