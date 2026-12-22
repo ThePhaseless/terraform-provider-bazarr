@@ -1,0 +1,44 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["local>ThePhaseless/renovate-config"],
+  // The repo also allows merge commits, which "auto" could pick.
+  "automergeStrategy": "squash",
+  // settings-regenerate.yaml commits the regenerated settings onto the Bazarr
+  // branch; without this Renovate would treat the branch as edited and stop
+  // rebasing it.
+  "gitIgnoredAuthors": ["41898282+github-actions[bot]@users.noreply.github.com"],
+  "customManagers": [
+    {
+      // Follows the image, not Bazarr's GitHub releases, so a bump appears only
+      // once CI can pull it.
+      "customType": "regex",
+      "managerFilePatterns": ["/^internal/provider/supported_bazarr_version\\.env$/"],
+      "matchStrings": ["BAZARR_VERSION=(?<currentValue>.+?)\\s"],
+      "depNameTemplate": "linuxserver/bazarr",
+      "datasourceTemplate": "docker"
+    }
+  ],
+  "packageRules": [
+    {
+      // Majors automerge too: settings-regenerate.yaml regenerates the settings
+      // on this branch and dispatches the tests, which run against this version.
+      // A release that drops or narrows a setting fails there and waits for a
+      // human.
+      "matchPackageNames": ["linuxserver/bazarr"],
+      // Own group: the preset's "All non-major dependencies" group would
+      // otherwise hold this bump with unrelated ones. The branch comes from
+      // groupSlug, which the preset also sets.
+      "groupName": "Bazarr server",
+      "groupSlug": "bazarr-server",
+      "commitMessagePrefix": "chore:",
+      "commitMessageTopic": "Bazarr server version",
+      "allowedVersions": "/^\\d+\\.\\d+\\.\\d+$/",
+      // The env file holds a bare version, with no room for a digest.
+      "pinDigests": false,
+      // LinuxServer pushes the same tag again on every rebuild, and each push
+      // restarts the preset's three-day wait.
+      "minimumReleaseAge": null,
+      "automerge": true
+    }
+  ]
+}

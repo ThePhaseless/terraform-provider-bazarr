@@ -1,0 +1,1 @@
+terraform import bazarr_language_profile.example 1

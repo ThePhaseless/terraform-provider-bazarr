@@ -1,0 +1,60 @@
+# Terraform Provider release workflow.
+name: Release
+
+# A pushed tag that matches the pattern "v*" (e.g. v0.1.0) creates a release.
+on:
+  push:
+    tags:
+      - 'v*'
+  # A called workflow runs at the caller's ref, so a caller that has just
+  # created a tag has to name it here or goreleaser sees the pre-tag commit.
+  workflow_call:
+    inputs:
+      ref:
+        type: string
+        required: false
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: 'Tag to release'
+        type: string
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  goreleaser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write # creates the release and uploads its assets
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.ref || github.ref }}
+          # Allow goreleaser to access older tag information.
+          fetch-depth: 0
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: 'go.mod'
+          # A cache another workflow wrote must not reach the published binaries.
+          cache: false
+      # The release title names the Bazarr version this release supports, and its
+      # notes are the changelog section.
+      - name: Supported version and release notes
+        run: scripts/release_info.sh "$(git describe --tags --exact-match)" >> "$GITHUB_ENV"
+      - name: Import GPG key
+        uses: crazy-max/ghaction-import-gpg@a5df6135843fedd691afbe38f541d68ee155b7fb # v7.1.0
+        id: import_gpg
+        with:
+          gpg_private_key: ${{ secrets.GPG_PRIVATE_KEY }}
+          passphrase: ${{ secrets.PASSPHRASE }}
+      - name: Run GoReleaser
+        uses: goreleaser/goreleaser-action@a4f02ab5355a589de60d917a659ce617ed19b3de # v7.3.0
+        with:
+          args: release --clean
+        env:
+          # GitHub sets the GITHUB_TOKEN secret automatically.
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GPG_FINGERPRINT: ${{ steps.import_gpg.outputs.fingerprint }}

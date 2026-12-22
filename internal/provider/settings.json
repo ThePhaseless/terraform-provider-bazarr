@@ -1,0 +1,1820 @@
+{
+  "addic7ed": {
+    "description": "Manages the login of the Addic7ed subtitle provider. It needs `username` and `password`, or `cookies`.",
+    "settings": {
+      "cookies": {
+        "type": "string",
+        "sensitive": true,
+        "description": "Cookie header of a browser session logged in to Addic7ed, as `name=value` pairs separated by semicolons. An alternative to the login, which needs an anti-captcha service."
+      },
+      "password": {
+        "type": "string",
+        "sensitive": true,
+        "description": "Addic7ed password."
+      },
+      "user_agent": {
+        "type": "string",
+        "description": "User agent of the browser the cookies come from. Addic7ed may refuse the cookies with another one."
+      },
+      "username": {
+        "type": "string",
+        "sensitive": true,
+        "description": "Addic7ed username."
+      },
+      "vip": {
+        "type": "bool",
+        "description": "Whether the account is a VIP one. Raises the daily download limit Bazarr keeps to from 40 to 80."
+      }
+    }
+  },
+  "altyazidb": {
+    "description": "Manages the AltyaziDB subtitle provider (Turkish).",
+    "settings": {
+      "api_key": {
+        "type": "string",
+        "sensitive": true,
+        "description": "AltyaziDB API key. Required by the provider."
+      }
+    }
+  },
+  "analytics": {
+    "description": "Manages the usage statistics Bazarr sends to its developers.",
+    "settings": {
+      "enabled": {
+        "type": "bool",
+        "description": "Whether to send anonymous usage statistics, such as the providers and languages in use and the versions of Bazarr, Sonarr and Radarr."
+      }
+    }
+  },
+  "anidb": {
+    "description": "Manages the AniDB client Bazarr looks up anime with. Takes effect when `enabled_integrations` of `bazarr_general_configuration` holds `anidb`.",
+    "settings": {
+      "api_client": {
+        "type": "string",
+        "description": "Name of the API client registered at AniDB."
+      },
+      "api_client_ver": {
+        "type": "int",
+        "description": "Version of that API client, as registered at AniDB."
+      }
+    }
+  },
+  "animetosho": {
+    "description": "Manages the Anime Tosho subtitle provider. It needs the AniDB integration.",
+    "settings": {
+      "search_threshold": {
+        "type": "int",
+        "min": 1,
+        "max": 15,
+        "description": "Number of Anime Tosho releases to look through for each episode. A higher number finds more subtitles and makes the search slower."
+      }
+    }
+  },
+  "anticaptcha": {
+    "description": "Manages the Anti-Captcha account. Takes effect when `anti_captcha_provider` of `bazarr_general_configuration` is `anti-captcha`.",
+    "settings": {
+      "anti_captcha_key": {
+        "type": "string",
+        "sensitive": true,
+        "description": "Account key of Anti-Captcha."
+      }
+    }
+  },
+  "assrt": {
+    "description": "Manages the Assrt subtitle provider (Chinese).",
+    "settings": {
+      "token": {
+        "type": "string",
+        "sensitive": true,
+        "description": "Assrt API token."
+      }
+    }
+  },
+  "auth": {
+    "description": "Manages how users sign in to the Bazarr web interface. The API key keeps working whatever the login type, so this resource cannot lock the provider out. A change to the login signs every user out.",
+    "settings": {
+      "allow_iframe_embedding": {
+        "type": "bool",
+        "description": "Whether the login works while another site shows Bazarr in a frame. Applies over HTTPS only and weakens the protection against cross-site request forgery."
+      },
+      "oidc_allowed_subjects": {
+        "type": "set",
+        "description": "Subjects (`sub` claims) of the accounts that may sign in through OIDC. User names and e-mail addresses do not work. Each account gets full access. At least one is needed before `type` is `oidc`."
+      },
+      "oidc_client_id": {
+        "type": "string",
+        "description": "Client ID registered at the OIDC provider. Needed before `type` is `oidc`."
+      },
+      "oidc_client_secret_file": {
+        "type": "string",
+        "description": "Path, on the Bazarr server, of a file that holds the OIDC client secret. Empty for a public client or when the `BAZARR_OIDC_CLIENT_SECRET` environment variable holds the secret."
+      },
+      "oidc_issuer": {
+        "type": "string",
+        "description": "HTTPS issuer URL of the OIDC provider. Needed before `type` is `oidc`."
+      },
+      "oidc_redirect_uri": {
+        "type": "string",
+        "description": "HTTPS URL the OIDC provider sends users back to: the public URL of Bazarr, with its base URL, followed by `/auth/oidc/callback`. Register the same URL at the provider. Needed before `type` is `oidc`."
+      },
+      "password": {
+        "type": "string",
+        "sensitive": true,
+        "description": "Password for the `basic` and `form` login. Bazarr stores a hash, so the first apply after an import sets it again."
+      },
+      "type": {
+        "type": "string",
+        "values": [
+          "",
+          "basic",
+          "form",
+          "oidc"
+        ],
+        "description": "Login type of the web interface, empty for no login. `basic` and `form` need `username` and `password`. `oidc` needs all required `oidc_*` settings, set here or earlier, and turns the password login off. The API key works with every type."
+      },
+      "username": {
+        "type": "string",
+        "sensitive": true,
+        "description": "User name for the `basic` and `form` login."
+      }
+    }
+  },
+  "avistaz": {
+    "description": "Manages the AvistaZ subtitle provider, a private tracker.",
+    "settings": {
+      "cookies": {
+        "type": "string",
+        "sensitive": true,
+        "description": "Full cookie header of a browser session logged in to AvistaZ."
+      },
+      "user_agent": {
+        "type": "string",
+        "description": "User agent of the browser the cookies come from. AvistaZ may refuse the cookies with another one."
+      }
+    }
+  },
+  "backup": {
+    "description": "Manages the scheduled backups of the Bazarr database and configuration.",
+    "settings": {
+      "day": {
+        "type": "int",
+        "min": 0,
+        "max": 6,
+        "description": "Day of the week, from 0 for Monday to 6 for Sunday, on which the backup runs when `frequency` is `Weekly`."
+      },
+      "folder": {
+        "type": "string",
+        "description": "Absolute path, on the Bazarr server, of the directory for the backups."
+      },
+      "frequency": {
+        "type": "string",
+        "values": [
+          "Manually",
+          "Daily",
+          "Weekly"
+        ],
+        "description": "How often Bazarr makes a backup. `Manually` turns the schedule off."
+      },
+      "hour": {
+        "type": "int",
+        "min": 0,
+        "max": 23,
+        "description": "Hour of the day at which the backup runs when `frequency` is `Daily` or `Weekly`."
+      },
+      "retention": {
+        "type": "int",
+        "min": 0,
+        "description": "Days Bazarr keeps a backup before it deletes it."
+      }
+    }
+  },
+  "betaseries": {
+    "description": "Manages the BetaSeries subtitle provider (French and English, series only).",
+    "settings": {
+      "token": {
+        "type": "string",
+        "sensitive": true,
+        "description": "BetaSeries API key."
+      }
+    }
+  },
+  "captchaai": {
+    "description": "Manages the CaptchaAI account. Takes effect when `anti_captcha_provider` of `bazarr_general_configuration` is `captchaai`.",
+    "settings": {
+      "captchaai_key": {
+        "type": "string",
+        "sensitive": true,
+        "description": "Account key of CaptchaAI."
+      }
+    }
+  },
+  "cinemaz": {
+    "description": "Manages the CinemaZ subtitle provider, a private tracker.",
+    "settings": {
+      "cookies": {
+        "type": "string",
+        "sensitive": true,
+        "description": "Full cookie header of a browser session logged in to CinemaZ."
+      },
+      "user_agent": {
+        "type": "string",
+        "description": "User agent of the browser the cookies come from. CinemaZ may refuse the cookies with another one."
+      }
+    }
+  },
+  "cors": {
+    "description": "Manages access to Bazarr from the web pages of other sites.",
+    "settings": {
+      "enabled": {
+        "type": "bool",
+        "description": "Whether Bazarr sends CORS headers that let any site call it from a browser. Takes effect after a Bazarr restart."
+      }
+    }
+  },
+  "deathbycaptcha": {
+    "description": "Manages the DeathByCaptcha account. Takes effect when `anti_captcha_provider` of `bazarr_general_configuration` is `death-by-captcha`.",
+    "settings": {
+      "password": {
+        "type": "string",
+        "sensitive": true,
+        "description": "DeathByCaptcha password."
+      },
+      "username": {
+        "type": "string",
+        "sensitive": true,
+        "description": "DeathByCaptcha username."
+      }
+    }
+  },
+  "embeddedsubtitles": {
+    "description": "Manages the provider that extracts subtitles from the media files. Turn `use_embedded_subs` of `bazarr_general_configuration` off, or Bazarr counts these subtitles as present and never extracts them. The provider reads whole files, which is slow and can be costly on cloud storage.",
+    "settings": {
+      "fallback_lang": {
+        "type": "string",
+        "description": "Two-letter code of the language assumed for tracks without one, such as `en`. Used when `unknown_as_fallback` is on."
+      },
+      "hi_fallback": {
+        "type": "bool",
+        "description": "Whether hearing-impaired tracks count as regular ones when the file has no other track in the language. Leave it off when a language profile asks for hearing-impaired subtitles."
+      },
+      "included_codecs": {
+        "type": "set",
+        "description": "Subtitle codecs to extract: `subrip`, `ass`, `webvtt` or `mov_text`. Empty for all of them."
+      },
+      "prefer_embedded": {
+        "type": "bool",
+        "description": "Whether to look in the media file first and ask other providers only for the languages it does not hold."
+      },
+      "timeout": {
+        "type": "int",
+        "min": 1,
+        "description": "Seconds an extraction may take."
+      },
+      "unknown_as_fallback": {
+        "type": "bool",
+        "description": "Whether tracks without a language count as `fallback_lang`."
+      },
+      "use_mediainfo": {
+        "type": "bool",
+        "description": "Whether to detect track languages with mediainfo, which tells regional variants such as Brazilian Portuguese apart. The mediainfo program must be installed on the Bazarr server."
+      }
+    }
+  },
+  "general": {
+    "description": "Manages the general settings of Bazarr: the web server, the subtitle providers in use and their scores, languages, subtitle files, searches, upgrades and post-processing.",
+    "settings": {
+      "adaptive_searching": {
+        "type": "bool",
+        "description": "Whether to search less often for subtitles that stay missing. See `adaptive_searching_delay` and `adaptive_searching_delta`."
+      },
+      "adaptive_searching_delay": {
+        "type": "string",
+        "values": [
+          "1w",
+          "2w",
+          "3w",
+          "4w"
+        ],
+        "description": "How long after the first search Bazarr keeps searching at every run before adaptive searching starts. `w` stands for weeks."
+      },
+      "adaptive_searching_delta": {
+        "type": "string",
+        "values": [
+          "3d",
+          "1w",
+          "2w",
+          "3w",
+          "4w"
+        ],
+        "description": "Shortest time between two searches for the same subtitles once adaptive searching has started. `d` stands for days and `w` for weeks."
+      },
+      "allowed_hosts": {
+        "type": "set",
+        "description": "Host names Bazarr answers to. A leading dot, as in `.example.com`, covers a domain and its subdomains. Other names get a 400 error, so include the host of the provider `endpoint`. Empty accepts every name, which allows DNS rebinding attacks."
+      },
+      "anti_captcha_provider": {
+        "type": "string",
+        "values": [
+          "",
+          "anti-captcha",
+          "death-by-captcha",
+          "captchaai"
+        ],
+        "description": "Service that solves captchas for the providers that need it, empty for none. Its account goes into `bazarr_anticaptcha_configuration`, `bazarr_deathbycaptcha_configuration` or `bazarr_captchaai_configuration`."
+      },
+      "auto_update": {
+        "type": "bool",
+        "description": "Whether Bazarr installs its own updates. Has no effect where the package or container image manages updates."
+      },
+      "base_url": {
+        "type": "string",
+        "description": "Path Bazarr is served under behind a reverse proxy, such as `/bazarr`. Takes effect after a Bazarr restart. A change can cut the provider off until `endpoint` matches."
+      },
+      "branch": {
+        "type": "string",
+        "values": [
+          "master",
+          "development"
+        ],
+        "description": "Release branch the updates come from."
+      },
+      "chmod": {
+        "type": "string",
+        "description": "Permissions of downloaded subtitle files, as four octal digits such as `0640`. Used when `chmod_enabled` is on. Has no effect on Windows."
+      },
+      "chmod_enabled": {
+        "type": "bool",
+        "description": "Whether to set the permissions in `chmod` on subtitle files after download."
+      },
+      "concurrent_jobs": {
+        "type": "int",
+        "description": "Number of jobs Bazarr runs at the same time. The rest wait in a queue. More jobs than CPU cores can make Bazarr slow."
+      },
+      "days_to_upgrade_subs": {
+        "type": "int",
+        "min": 0,
+        "max": 30,
+        "description": "Days after a download during which Bazarr looks for a better subtitle."
+      },
+      "debug": {
+        "type": "bool",
+        "description": "Whether to write debug messages to the log. The log grows fast, so turn it on only to look into a problem."
+      },
+      "default_und_audio_lang": {
+        "type": "string",
+        "description": "Two-letter code of the language assumed for audio tracks without one, empty for none. A change makes Bazarr work out the missing subtitles of the whole library again."
+      },
+      "default_und_embedded_subtitles_lang": {
+        "type": "string",
+        "description": "Two-letter code of the language assumed for embedded subtitles without one, empty for none. A change makes Bazarr index the subtitles of the whole library again."
+      },
+      "disable_all_providers_ssl_verify": {
+        "type": "bool",
+        "description": "Whether to skip the certificate check on connections to all subtitle providers. Anyone on the network path can then read and change that traffic."
+      },
+      "dont_notify_manual_actions": {
+        "type": "bool",
+        "description": "Whether to send no notification for subtitles downloaded or uploaded by hand."
+      },
+      "embedded_subs_show_desired": {
+        "type": "bool",
+        "description": "Whether the web interface hides embedded subtitles in languages the language profile does not ask for."
+      },
+      "embedded_subtitles_parser": {
+        "type": "string",
+        "values": [
+          "ffprobe",
+          "mediainfo"
+        ],
+        "description": "Program that reads the tracks of media files. `ffprobe` comes with Bazarr. `mediainfo` is slower, can detect more and must be installed on the server."
+      },
+      "enable_strm_support": {
+        "type": "bool",
+        "description": "Whether to handle `.strm` files, by reading the tracks of the stream they point to."
+      },
+      "enabled_integrations": {
+        "type": "set",
+        "known": [
+          "anidb"
+        ],
+        "description": "Metadata services Bazarr uses. The anime providers need `anidb`, set up in `bazarr_anidb_configuration`."
+      },
+      "enabled_providers": {
+        "type": "set",
+        "known": [
+          "addic7ed",
+          "altyazidb",
+          "animekalesi",
+          "animesubinfo",
+          "animetosho",
+          "animetosho_net",
+          "assrt",
+          "avistaz",
+          "bayflix",
+          "betaseries",
+          "bsplayer",
+          "cinemaz",
+          "embeddedsubtitles",
+          "greeksubs",
+          "greeksubtitles",
+          "hdbits",
+          "hosszupuska",
+          "jimaku",
+          "karagarga",
+          "ktuvit",
+          "legendasdivx",
+          "legendasnet",
+          "napiprojekt",
+          "napisy24",
+          "nekur",
+          "opensubtitlescom",
+          "pipocas",
+          "prijevodionline",
+          "regielive",
+          "soustitreseu",
+          "subclub",
+          "subdl",
+          "subf2m",
+          "subhd",
+          "subsarr",
+          "subscenter",
+          "subsdump",
+          "subsource",
+          "subsro",
+          "subssabbz",
+          "subsunacs",
+          "subsynchro",
+          "subtis",
+          "subtitlecat",
+          "subtitrarinoi",
+          "subtitriid",
+          "subtitulamostv",
+          "subvault",
+          "subx",
+          "supersubtitles",
+          "titlovi",
+          "titrari",
+          "titulky",
+          "tsukihime",
+          "turkcealtyaziorg",
+          "tvsubtitles",
+          "vladoonmooo",
+          "whisperai",
+          "wizdom",
+          "xsubs",
+          "yavkanet",
+          "yifysubtitles",
+          "zimuku"
+        ],
+        "description": "Subtitle providers to search, by the name Bazarr gives them in its settings, such as `opensubtitlescom`. Bazarr ignores a name it does not know, so check the spelling."
+      },
+      "external_webhook_password": {
+        "type": "string",
+        "sensitive": true,
+        "description": "Password for the external webhook. Empty when it needs none."
+      },
+      "external_webhook_url": {
+        "type": "string",
+        "description": "URL Bazarr calls after each subtitle download, such as an Autopulse trigger. Used when `use_external_webhook` is on."
+      },
+      "external_webhook_username": {
+        "type": "string",
+        "sensitive": true,
+        "description": "User name for the external webhook. Empty when it needs none."
+      },
+      "hi_extension": {
+        "type": "string",
+        "values": [
+          "hi",
+          "cc",
+          "sdh"
+        ],
+        "description": "Tag in the file name of hearing-impaired subtitles, such as `sdh` in `movie.en.sdh.srt`."
+      },
+      "hostname": {
+        "type": "string",
+        "description": "Host name or IP address other services reach Bazarr at. Bazarr puts it as it is into the address of the webhook it creates in Plex, so add the port, as in `bazarr.example.com:6767`, when it is not the default one."
+      },
+      "ignore_ass_subs": {
+        "type": "bool",
+        "description": "Whether to leave embedded ASS subtitles out when Bazarr checks which ones a media file has."
+      },
+      "ignore_pgs_subs": {
+        "type": "bool",
+        "description": "Whether to leave embedded PGS subtitles, which are images, out when Bazarr checks which ones a media file has."
+      },
+      "ignore_vobsub_subs": {
+        "type": "bool",
+        "description": "Whether to leave embedded VobSub subtitles, which are images, out when Bazarr checks which ones a media file has."
+      },
+      "instance_name": {
+        "type": "string",
+        "description": "Name shown in the title of the browser tab."
+      },
+      "ip": {
+        "type": "string",
+        "description": "IP address Bazarr listens on, `*` for all. Takes effect after a Bazarr restart. The wrong address cuts the provider off."
+      },
+      "language_equals": {
+        "type": "set",
+        "description": "Languages to accept in place of others, each as `from:to` with three-letter codes. `spl:spa` takes Latin American Spanish subtitles as Spanish. A code can end in `@hi` for hearing-impaired or `@forced` for forced subtitles."
+      },
+      "minimum_score": {
+        "type": "int",
+        "min": 0,
+        "max": 100,
+        "description": "Lowest score, in percent, of an episode subtitle Bazarr downloads."
+      },
+      "minimum_score_movie": {
+        "type": "int",
+        "min": 0,
+        "max": 100,
+        "description": "Lowest score, in percent, of a movie subtitle Bazarr downloads."
+      },
+      "movie_default_enabled": {
+        "type": "bool",
+        "description": "Whether new movies get the language profile in `movie_default_profile`. Movies Bazarr already has keep theirs."
+      },
+      "movie_default_profile": {
+        "type": "string",
+        "description": "ID of the `bazarr_language_profile` for new movies, empty for none. Used when `movie_default_enabled` is on."
+      },
+      "movie_tag_enabled": {
+        "type": "bool",
+        "description": "Whether a movie gets the language profile whose tag matches one of its Radarr tags. When several match, the result is not predictable."
+      },
+      "multithreading": {
+        "type": "bool",
+        "description": "Whether to search all providers at the same time. Faster, but heavy for a small machine."
+      },
+      "notify_if_nothing_is_missing_for_signalr_event": {
+        "type": "bool",
+        "description": "Whether to send a notification when an episode or movie that Sonarr or Radarr just reported misses no subtitles."
+      },
+      "page_size": {
+        "type": "int",
+        "values": [
+          25,
+          50,
+          100,
+          250,
+          500,
+          1000
+        ],
+        "description": "Number of rows per page in the web interface."
+      },
+      "parse_embedded_audio_track": {
+        "type": "bool",
+        "description": "Whether to read audio languages from the media files instead of taking them from Sonarr and Radarr. A change starts a full sync."
+      },
+      "path_mappings": {
+        "type": "mappings",
+        "description": "Paths to replace in what Sonarr reports, for when Bazarr sees the series under other paths. The first match wins, so the order matters."
+      },
+      "path_mappings_movie": {
+        "type": "mappings",
+        "description": "Paths to replace in what Radarr reports, for when Bazarr sees the movies under other paths. The first match wins, so the order matters."
+      },
+      "port": {
+        "type": "int",
+        "min": 1,
+        "max": 65535,
+        "description": "Port Bazarr listens on. Takes effect after a Bazarr restart. A change cuts the provider off until `endpoint` matches."
+      },
+      "postprocessing_cmd": {
+        "type": "string",
+        "description": "Command to run on the Bazarr server after each subtitle download, when `use_postprocessing` is on. Placeholders such as `{{subtitles}}`, `{{episode}}` and `{{score}}` stand for the subtitle path, the media path and the score. Each must be an argument of its own."
+      },
+      "postprocessing_threshold": {
+        "type": "int",
+        "min": 0,
+        "max": 100,
+        "description": "Score, in percent, below which episode subtitles get post-processing. Used when `use_postprocessing_threshold` is on."
+      },
+      "postprocessing_threshold_movie": {
+        "type": "int",
+        "min": 0,
+        "max": 100,
+        "description": "Score, in percent, below which movie subtitles get post-processing. Used when `use_postprocessing_threshold_movie` is on."
+      },
+      "remove_profile_tags": {
+        "type": "set",
+        "description": "Sonarr and Radarr tags that take the language profile away from a series or movie. They win over a tag that assigns one. Used when `serie_tag_enabled` or `movie_tag_enabled` is on. Lowercase letters, digits, `_` and `-` only."
+      },
+      "serie_default_enabled": {
+        "type": "bool",
+        "description": "Whether new series get the language profile in `serie_default_profile`. Series Bazarr already has keep theirs."
+      },
+      "serie_default_profile": {
+        "type": "string",
+        "description": "ID of the `bazarr_language_profile` for new series, empty for none. Used when `serie_default_enabled` is on."
+      },
+      "serie_tag_enabled": {
+        "type": "bool",
+        "description": "Whether a series gets the language profile whose tag matches one of its Sonarr tags. When several match, the result is not predictable."
+      },
+      "show_live_badge": {
+        "type": "bool",
+        "description": "Whether the web interface shows a badge while the live connection to Sonarr or Radarr works. A lost connection always shows."
+      },
+      "single_language": {
+        "type": "bool",
+        "description": "Whether to save subtitles without a language code in the file name. Only one language per media file can work then."
+      },
+      "skip_hashing": {
+        "type": "bool",
+        "description": "Whether to search without computing a hash of the video file. Lets disks sleep, but subtitles score lower."
+      },
+      "subfolder": {
+        "type": "string",
+        "description": "Where Bazarr keeps subtitles: `current` for next to the media file, `relative` for a folder relative to it, `absolute` for a fixed folder. The last two take the folder from `subfolder_custom`."
+      },
+      "subfolder_custom": {
+        "type": "string",
+        "description": "Folder for subtitles when `subfolder` is `relative` or `absolute`."
+      },
+      "subzero_mods": {
+        "type": "set",
+        "known": [
+          "OCR_fixes",
+          "color(name=black)",
+          "color(name=blue)",
+          "color(name=cyan)",
+          "color(name=dark-blue)",
+          "color(name=dark-cyan)",
+          "color(name=dark-green)",
+          "color(name=dark-grey)",
+          "color(name=dark-magenta)",
+          "color(name=dark-red)",
+          "color(name=dark-yellow)",
+          "color(name=green)",
+          "color(name=light-gray)",
+          "color(name=magenta)",
+          "color(name=red)",
+          "color(name=white)",
+          "color(name=yellow)",
+          "common",
+          "emoji",
+          "fix_uppercase",
+          "remove_HI",
+          "remove_tags",
+          "reverse_rtl"
+        ],
+        "description": "Changes to make to the text of downloaded subtitles, such as `remove_HI`, which removes the notes for the hearing impaired, or `OCR_fixes`, which repairs text recognition errors. Holds at most one color."
+      },
+      "theme": {
+        "type": "string",
+        "values": [
+          "auto",
+          "light",
+          "dark"
+        ],
+        "description": "Color theme of the web interface. `auto` follows the browser."
+      },
+      "trusted_proxy": {
+        "type": "set",
+        "description": "IP addresses or CIDR ranges of the reverse proxies whose `X-Forwarded-*` headers Bazarr trusts. `*` trusts every client, which lets a client dodge the limit on login attempts. When empty, Bazarr takes only `X-Forwarded-Proto`, from any client."
+      },
+      "upgrade_frequency": {
+        "type": "int",
+        "values": [
+          6,
+          12,
+          24,
+          168,
+          876000
+        ],
+        "description": "Time between two searches for better versions of downloaded subtitles. In hours; `876000` means never."
+      },
+      "upgrade_manual": {
+        "type": "bool",
+        "description": "Whether to also upgrade subtitles that were downloaded by hand or translated."
+      },
+      "upgrade_subs": {
+        "type": "bool",
+        "description": "Whether to replace downloaded subtitles when one with a higher score appears."
+      },
+      "use_embedded_subs": {
+        "type": "bool",
+        "description": "Whether embedded subtitles count as present, so Bazarr does not download those languages. Turn it off to use the `embeddedsubtitles` provider."
+      },
+      "use_external_webhook": {
+        "type": "bool",
+        "description": "Whether to call `external_webhook_url` after each subtitle download."
+      },
+      "use_jellyfin": {
+        "type": "bool",
+        "description": "Whether to use the Jellyfin integration. Configure `bazarr_jellyfin_configuration` first."
+      },
+      "use_m49_language_tag": {
+        "type": "bool",
+        "description": "Whether file names carry UN M.49 region codes where one exists, such as `es-419` instead of `es-MX` for Latin American Spanish. Existing files keep their names."
+      },
+      "use_plex": {
+        "type": "bool",
+        "description": "Whether to use the Plex integration. Sign in to Plex in the Bazarr web interface first."
+      },
+      "use_postprocessing": {
+        "type": "bool",
+        "description": "Whether to run `postprocessing_cmd` after each subtitle download."
+      },
+      "use_postprocessing_threshold": {
+        "type": "bool",
+        "description": "Whether to run the command for episodes only when the score is below `postprocessing_threshold`."
+      },
+      "use_postprocessing_threshold_movie": {
+        "type": "bool",
+        "description": "Whether to run the command for movies only when the score is below `postprocessing_threshold_movie`."
+      },
+      "use_radarr": {
+        "type": "bool",
+        "description": "Whether to take movies from Radarr. Configure `bazarr_radarr_configuration` first: while Bazarr cannot reach Radarr, it saves the settings but does not answer, and the apply takes 30 seconds longer."
+      },
+      "use_sonarr": {
+        "type": "bool",
+        "description": "Whether to take series from Sonarr. Configure `bazarr_sonarr_configuration` first: while Bazarr cannot reach Sonarr, it saves the settings but does not answer, and the apply takes 30 seconds longer."
+      },
+      "use_whisper_fallback": {
+        "type": "bool",
+        "description": "Whether scheduled searches, and searches from the Wanted page, take a subtitle generated by the `whisperai` provider when no other one reaches the minimum score."
+      },
+      "use_whisper_fallback_on_import": {
+        "type": "bool",
+        "description": "Whether the search that a Sonarr or Radarr webhook starts after an import falls back to Whisper too. Subtitles made by people often appear only hours after a release. Needs `use_whisper_fallback`."
+      },
+      "use_whisper_fallback_series": {
+        "type": "bool",
+        "description": "Whether a search for all episodes of one series falls back to Whisper too. Needs `use_whisper_fallback`."
+      },
+      "utf8_encode": {
+        "type": "bool",
+        "description": "Whether to convert downloaded subtitles to UTF-8."
+      },
+      "wanted_search_frequency": {
+        "type": "int",
+        "values": [
+          6,
+          12,
+          24,
+          168,
+          876000
+        ],
+        "description": "Time between two searches for missing episode subtitles. In hours; `876000` means never."
+      },
+      "wanted_search_frequency_movie": {
+        "type": "int",
+        "values": [
+          6,
+          12,
+          24,
+          168,
+          876000
+        ],
+        "description": "Time between two searches for missing movie subtitles. In hours; `876000` means never."
+      }
+    }
+  },
+  "hdbits": {
+    "description": "Manages the HDBits subtitle provider, a private tracker. The account needs two-factor authentication, and HDBits may ask to allow the IP address of the server.",
+    "settings": {
+      "passkey": {
+        "type": "string",
+        "sensitive": true,
+        "description": "Passkey from the HDBits profile page."
+      },
+      "username": {
+        "type": "string",
+        "sensitive": true,
+        "description": "HDBits username."
+      }
+    }
+  },
+  "jellyfin": {
+    "description": "Manages how Bazarr tells Jellyfin about changed subtitles. Takes effect when `use_jellyfin` of `bazarr_general_configuration` is on.",
+    "settings": {
+      "apikey": {
+        "type": "string",
+        "sensitive": true,
+        "description": "Jellyfin API key."
+      },
+      "movie_library": {
+        "type": "set",
+        "description": "Names of the Jellyfin movie libraries, for display in Bazarr. Set `movie_library_ids` too, because Bazarr finds libraries by ID."
+      },
+      "movie_library_ids": {
+        "type": "set",
+        "description": "IDs of the Jellyfin movie libraries to refresh."
+      },
+      "refresh_method": {
+        "type": "string",
+        "values": [
+          "immediate",
+          "async"
+        ],
+        "description": "How to tell Jellyfin: `immediate` makes it read the item again at once, `async` reports a changed file, which Jellyfin handles within about a minute."
+      },
+      "series_library": {
+        "type": "set",
+        "description": "Names of the Jellyfin series libraries, for display in Bazarr. Set `series_library_ids` too, because Bazarr finds libraries by ID."
+      },
+      "series_library_ids": {
+        "type": "set",
+        "description": "IDs of the Jellyfin series libraries to refresh."
+      },
+      "update_movie_library": {
+        "type": "bool",
+        "description": "Whether to refresh a movie in Jellyfin after its subtitles change."
+      },
+      "update_series_library": {
+        "type": "bool",
+        "description": "Whether to refresh an episode in Jellyfin after its subtitles change."
+      },
+      "url": {
+        "type": "string",
+        "description": "URL of the Jellyfin server, such as `http://jellyfin:8096`."
+      }
+    }
+  },
+  "jimaku": {
+    "description": "Manages the Jimaku subtitle provider (Japanese). It needs the AniDB integration.",
+    "settings": {
+      "api_key": {
+        "type": "string",
+        "sensitive": true,
+        "description": "Jimaku API key. Required by the provider."
+      },
+      "enable_ai_subs": {
+        "type": "bool",
+        "description": "Whether to accept subtitles made by AI."
+      },
+      "enable_archives_download": {
+        "type": "bool",
+        "description": "Whether to look inside archives too, not only at single subtitle files."
+      },
+      "enable_name_search_fallback": {
+        "type": "bool",
+        "description": "Whether to search by name when an episode has no AniList ID. Less accurate, but live-action series need it."
+      }
+    }
+  },
+  "karagarga": {
+    "description": "Manages the Karagarga subtitle provider, a private tracker (movies only).",
+    "settings": {
+      "f_password": {
+        "type": "string",
+        "sensitive": true,
+        "description": "Password for the Karagarga forum. Empty when it is the same as `password`."
+      },
+      "f_username": {
+        "type": "string",
+        "sensitive": true,
+        "description": "User name for the Karagarga forum. Empty when it is the same as `username`."
+      },
+      "password": {
+        "type": "string",
+        "sensitive": true,
+        "description": "Karagarga password."
+      },
+      "username": {
+        "type": "string",
+        "sensitive": true,
+        "description": "Karagarga username."
+      }
+    }
+  },
+  "ktuvit": {
+    "description": "Manages the Ktuvit subtitle provider (Hebrew).",
+    "settings": {
+      "email": {
+        "type": "string",
+        "sensitive": true,
+        "description": "E-mail address of the Ktuvit account."
+      },
+      "hashed_password": {
+        "type": "string",
+        "sensitive": true,
+        "description": "Password in the hashed form the Ktuvit website sends at login, not the plain password."
+      }
+    }
+  },
+  "legendasdivx": {
+    "description": "Manages the LegendasDivx subtitle provider (Portuguese).",
+    "settings": {
+      "password": {
+        "type": "string",
+        "sensitive": true,
+        "description": "LegendasDivx password."
+      },
+      "skip_wrong_fps": {
+        "type": "bool",
+        "description": "Whether to ignore subtitles made for another frame rate than the video has."
+      },
+      "username": {
+        "type": "string",
+        "sensitive": true,
+        "description": "LegendasDivx username."
+      }
+    }
+  },
+  "legendasnet": {
+    "description": "Manages the Legendas.net subtitle provider (Brazilian Portuguese).",
+    "settings": {
+      "password": {
+        "type": "string",
+        "sensitive": true,
+        "description": "Legendas.net password."
+      },
+      "username": {
+        "type": "string",
+        "sensitive": true,
+        "description": "Legendas.net username."
+      }
+    }
+  },
+  "log": {
+    "description": "Manages which log entries the web interface shows. The log file itself stays complete.",
+    "settings": {
+      "exclude_filter": {
+        "type": "string",
+        "description": "Text that hides the log entries that contain it. Empty hides none."
+      },
+      "ignore_case": {
+        "type": "bool",
+        "description": "Whether the filters ignore upper and lower case."
+      },
+      "include_filter": {
+        "type": "string",
+        "description": "Text a log entry must contain to be shown. Empty shows all."
+      },
+      "use_regex": {
+        "type": "bool",
+        "description": "Whether the filters are regular expressions, in Python syntax. Bazarr refuses an invalid one."
+      }
+    }
+  },
+  "napiprojekt": {
+    "description": "Manages the NapiProjekt subtitle provider (Polish).",
+    "settings": {
+      "hash_only": {
+        "type": "bool",
+        "description": "Whether to search only by the fingerprint of the video file, without the NapiProjekt catalogue. Finds less and ignores the author filters."
+      },
+      "only_authors": {
+        "type": "bool",
+        "description": "Whether to ignore subtitles without an author and those marked as made by a machine."
+      },
+      "only_real_names": {
+        "type": "bool",
+        "description": "Whether to accept only subtitles whose author looks like a first and last name."
+      }
+    }
+  },
+  "napisy24": {
+    "description": "Manages the Napisy24 subtitle provider (Polish).",
+    "settings": {
+      "password": {
+        "type": "string",
+        "sensitive": true,
+        "description": "Napisy24 password."
+      },
+      "username": {
+        "type": "string",
+        "sensitive": true,
+        "description": "Napisy24 username. The account needs API access. When it or the password is empty, Bazarr uses its built-in account."
+      }
+    }
+  },
+  "opensubtitlescom": {
+    "description": "Manages the OpenSubtitles.com subtitle provider. The username and password are stored in the Terraform state.",
+    "settings": {
+      "include_ai_translated": {
+        "type": "bool",
+        "description": "Whether to accept subtitles translated by the AI service of OpenSubtitles.com."
+      },
+      "include_machine_translated": {
+        "type": "bool",
+        "description": "Whether to accept subtitles that users translated by machine."
+      },
+      "password": {
+        "type": "string",
+        "sensitive": true,
+        "description": "OpenSubtitles.com password."
+      },
+      "use_hash": {
+        "type": "bool",
+        "description": "Whether to search by the hash of the video file too, which finds subtitles made for exactly that file."
+      },
+      "username": {
+        "type": "string",
+        "sensitive": true,
+        "description": "OpenSubtitles.com username."
+      }
+    }
+  },
+  "pipocas": {
+    "description": "Manages the Pipocas.tv subtitle provider (Portuguese, English and Spanish).",
+    "settings": {
+      "password": {
+        "type": "string",
+        "sensitive": true,
+        "description": "Pipocas.tv password."
+      },
+      "username": {
+        "type": "string",
+        "sensitive": true,
+        "description": "Pipocas.tv username."
+      }
+    }
+  },
+  "plex": {
+    "description": "Manages how Bazarr tells Plex about new subtitles. Sign in to Plex in the Bazarr web interface first, because this resource cannot. Takes effect when `use_plex` of `bazarr_general_configuration` is on.",
+    "settings": {
+      "movie_library": {
+        "type": "set",
+        "description": "Names of the Plex movie libraries to update. Bazarr finds libraries by name."
+      },
+      "movie_library_ids": {
+        "type": "set",
+        "description": "IDs of the Plex movie libraries in `movie_library`. The web interface sets both."
+      },
+      "series_library": {
+        "type": "set",
+        "description": "Names of the Plex series libraries to update. Bazarr finds libraries by name."
+      },
+      "series_library_ids": {
+        "type": "set",
+        "description": "IDs of the Plex series libraries in `series_library`. The web interface sets both."
+      },
+      "server_local": {
+        "type": "bool",
+        "description": "Whether `server_url` is an address on the local network. Bazarr updates it when the web interface lists the Plex servers, so a plan can show a change."
+      },
+      "server_machine_id": {
+        "type": "string",
+        "description": "Machine identifier of the Plex server."
+      },
+      "server_name": {
+        "type": "string",
+        "description": "Name of the Plex server."
+      },
+      "server_url": {
+        "type": "string",
+        "description": "URL of the Plex server. Bazarr updates it when the web interface lists the Plex servers, so a plan can show a change. After a change here, Bazarr may still fall back to the addresses it stored for the previous server until the web interface lists the servers again."
+      },
+      "set_episode_added": {
+        "type": "bool",
+        "description": "Whether to set the added date of an episode to now after a subtitle download, which moves it to the top of the recently added list in Plex."
+      },
+      "set_movie_added": {
+        "type": "bool",
+        "description": "Whether to set the added date of a movie to now after a subtitle download, which moves it to the top of the recently added list in Plex."
+      },
+      "update_movie_library": {
+        "type": "bool",
+        "description": "Whether to refresh a movie in Plex after its subtitles change, so that Plex finds the new file."
+      },
+      "update_series_library": {
+        "type": "bool",
+        "description": "Whether to refresh an episode in Plex after its subtitles change, so that Plex finds the new file."
+      }
+    }
+  },
+  "prijevodionline": {
+    "description": "Manages the Prijevodi Online subtitle provider (Croatian, Serbian, Bosnian and Montenegrin).",
+    "settings": {
+      "allow_paid_translations": {
+        "type": "bool",
+        "description": "Whether to use paid translations. Each download takes tokens from the account."
+      },
+      "api_key": {
+        "type": "string",
+        "sensitive": true,
+        "description": "Prijevodi Online API key, which starts with `po_`. Required by the provider."
+      }
+    }
+  },
+  "proxy": {
+    "description": "Manages the proxy Bazarr sends its outgoing requests through.",
+    "settings": {
+      "exclude": {
+        "type": "set",
+        "description": "Host names and IP addresses to reach without the proxy. `.example.com` covers all subdomains. Wildcards and CIDR ranges do not work. Include Sonarr and Radarr when the proxy cannot reach them. A change to this list alone takes effect after a Bazarr restart."
+      },
+      "password": {
+        "type": "string",
+        "sensitive": true,
+        "description": "Password for the proxy. Empty when it needs none."
+      },
+      "port": {
+        "type": "string",
+        "description": "Port of the proxy, as a string of digits."
+      },
+      "type": {
+        "type": "string",
+        "values": [
+          "",
+          "socks5",
+          "socks5h",
+          "http"
+        ],
+        "description": "Protocol of the proxy, empty for no proxy. Turning the proxy off takes effect after a Bazarr restart. `socks5h` also resolves host names through the proxy."
+      },
+      "url": {
+        "type": "string",
+        "description": "Host name or IP address of the proxy, without scheme and port."
+      },
+      "username": {
+        "type": "string",
+        "sensitive": true,
+        "description": "User name for the proxy. Empty when it needs none. Bazarr uses it only together with a password."
+      }
+    }
+  },
+  "radarr": {
+    "description": "Manages the connection to Radarr. Turn it on with `use_radarr` of `bazarr_general_configuration`.",
+    "settings": {
+      "apikey": {
+        "type": "string",
+        "sensitive": true,
+        "description": "API key of Radarr."
+      },
+      "base_url": {
+        "type": "string",
+        "description": "URL base Radarr is served under, such as `/radarr`. `/` when it has none."
+      },
+      "defer_search_signalr": {
+        "type": "bool",
+        "description": "Whether to leave subtitles of newly imported movies to the next scheduled search. When off, Bazarr searches as soon as Radarr reports the import."
+      },
+      "excluded_tags": {
+        "type": "set",
+        "description": "Radarr tags whose movies get no automatic subtitle downloads. Lowercase letters, digits, `_` and `-` only."
+      },
+      "full_update": {
+        "type": "string",
+        "values": [
+          "Manually",
+          "Daily",
+          "Weekly"
+        ],
+        "description": "How often Bazarr scans the disk for the subtitles of all movies. `Manually` turns the schedule off."
+      },
+      "full_update_day": {
+        "type": "int",
+        "min": 0,
+        "max": 6,
+        "description": "Day of the week, from 0 for Monday to 6 for Sunday, on which the disk scan runs when `full_update` is `Weekly`."
+      },
+      "full_update_hour": {
+        "type": "int",
+        "min": 0,
+        "max": 23,
+        "description": "Hour of the day at which the disk scan runs when `full_update` is `Daily` or `Weekly`."
+      },
+      "http_timeout": {
+        "type": "int",
+        "values": [
+          60,
+          120,
+          180,
+          240,
+          300,
+          600
+        ],
+        "description": "Seconds Bazarr waits for an answer from Radarr."
+      },
+      "ip": {
+        "type": "string",
+        "description": "Host name or IP address of Radarr, without scheme and port."
+      },
+      "movies_sync": {
+        "type": "int",
+        "values": [
+          15,
+          60,
+          180,
+          360,
+          720,
+          1440,
+          10080,
+          52560000
+        ],
+        "description": "Time between two syncs of the movie list from Radarr. In minutes; `52560000` means never."
+      },
+      "movies_sync_on_live": {
+        "type": "bool",
+        "description": "Whether to run a full sync each time the live connection to Radarr is made or restored."
+      },
+      "only_monitored": {
+        "type": "bool",
+        "description": "Whether to download subtitles automatically only for movies Radarr monitors."
+      },
+      "port": {
+        "type": "int",
+        "min": 1,
+        "max": 65535,
+        "description": "Port of Radarr."
+      },
+      "ssl": {
+        "type": "bool",
+        "description": "Whether to connect to Radarr over HTTPS. Bazarr does not verify the certificate."
+      },
+      "sync_only_monitored_movies": {
+        "type": "bool",
+        "description": "Whether to sync only the movies Radarr monitors. Bazarr then misses changes to the others."
+      },
+      "use_ffprobe_cache": {
+        "type": "bool",
+        "description": "Whether the disk scan reuses what it already knows about the tracks in a media file. When off, it reads every file again, which costs a lot of disk access."
+      }
+    }
+  },
+  "sonarr": {
+    "description": "Manages the connection to Sonarr. Turn it on with `use_sonarr` of `bazarr_general_configuration`.",
+    "settings": {
+      "apikey": {
+        "type": "string",
+        "sensitive": true,
+        "description": "API key of Sonarr."
+      },
+      "base_url": {
+        "type": "string",
+        "description": "URL base Sonarr is served under, such as `/sonarr`. `/` when it has none."
+      },
+      "defer_search_signalr": {
+        "type": "bool",
+        "description": "Whether to leave subtitles of newly imported episodes to the next scheduled search. When off, Bazarr searches as soon as Sonarr reports the import."
+      },
+      "exclude_season_zero": {
+        "type": "bool",
+        "description": "Whether to leave season 0, the specials, out of automatic subtitle downloads."
+      },
+      "excluded_series_types": {
+        "type": "set",
+        "description": "Sonarr series types that get no automatic subtitle downloads: `standard`, `anime` or `daily`."
+      },
+      "excluded_tags": {
+        "type": "set",
+        "description": "Sonarr tags whose series get no automatic subtitle downloads. Lowercase letters, digits, `_` and `-` only."
+      },
+      "full_update": {
+        "type": "string",
+        "values": [
+          "Manually",
+          "Daily",
+          "Weekly"
+        ],
+        "description": "How often Bazarr scans the disk for the subtitles of all episodes. `Manually` turns the schedule off."
+      },
+      "full_update_day": {
+        "type": "int",
+        "min": 0,
+        "max": 6,
+        "description": "Day of the week, from 0 for Monday to 6 for Sunday, on which the disk scan runs when `full_update` is `Weekly`."
+      },
+      "full_update_hour": {
+        "type": "int",
+        "min": 0,
+        "max": 23,
+        "description": "Hour of the day at which the disk scan runs when `full_update` is `Daily` or `Weekly`."
+      },
+      "http_timeout": {
+        "type": "int",
+        "values": [
+          60,
+          120,
+          180,
+          240,
+          300,
+          600
+        ],
+        "description": "Seconds Bazarr waits for an answer from Sonarr."
+      },
+      "ip": {
+        "type": "string",
+        "description": "Host name or IP address of Sonarr, without scheme and port."
+      },
+      "only_monitored": {
+        "type": "bool",
+        "description": "Whether to download subtitles automatically only for episodes Sonarr monitors, in series it monitors."
+      },
+      "port": {
+        "type": "int",
+        "min": 1,
+        "max": 65535,
+        "description": "Port of Sonarr."
+      },
+      "series_sync": {
+        "type": "int",
+        "values": [
+          15,
+          60,
+          180,
+          360,
+          720,
+          1440,
+          10080,
+          52560000
+        ],
+        "description": "Time between two syncs of the series list from Sonarr. In minutes; `52560000` means never."
+      },
+      "series_sync_on_live": {
+        "type": "bool",
+        "description": "Whether to run a full sync each time the live connection to Sonarr is made or restored."
+      },
+      "ssl": {
+        "type": "bool",
+        "description": "Whether to connect to Sonarr over HTTPS. Bazarr does not verify the certificate."
+      },
+      "sync_only_monitored_episodes": {
+        "type": "bool",
+        "description": "Whether to sync only the episodes Sonarr monitors. Bazarr then misses changes to the others. Helps with series that have very many episodes."
+      },
+      "sync_only_monitored_series": {
+        "type": "bool",
+        "description": "Whether to sync only the series Sonarr monitors. Bazarr then misses changes to the others."
+      },
+      "use_ffprobe_cache": {
+        "type": "bool",
+        "description": "Whether the disk scan reuses what it already knows about the tracks in a media file. When off, it reads every file again, which costs a lot of disk access."
+      }
+    }
+  },
+  "subdl": {
+    "description": "Manages the SubDL subtitle provider.",
+    "settings": {
+      "ai_translate": {
+        "type": "bool",
+        "description": "Whether to have SubDL translate languages nobody has uploaded. Needs a paid SubDL plan and counts against its monthly quota. Also accepts translations SubDL already has."
+      },
+      "api_key": {
+        "type": "string",
+        "sensitive": true,
+        "description": "SubDL API key. Required by the provider."
+      },
+      "include_ai_translated": {
+        "type": "bool",
+        "description": "Whether to accept subtitles translated by AI."
+      }
+    }
+  },
+  "subf2m": {
+    "description": "Manages the subf2m.co subtitle provider.",
+    "settings": {
+      "user_agent": {
+        "type": "string",
+        "description": "User agent Bazarr sends to the site. Required by the provider. Use that of a real browser."
+      },
+      "verify_ssl": {
+        "type": "bool",
+        "description": "Whether to check the certificate of the site."
+      }
+    }
+  },
+  "subhd": {
+    "description": "Manages the SubHD subtitle provider (Chinese).",
+    "settings": {
+      "base_url": {
+        "type": "string",
+        "description": "URL of the SubHD site. Change it to use a mirror."
+      }
+    }
+  },
+  "subsarr": {
+    "description": "Manages the Subsarr subtitle provider, a self-hosted Subscene archive.",
+    "settings": {
+      "base_url": {
+        "type": "string",
+        "description": "URL of the Subsarr server, starting with `http://` or `https://`. Required by the provider."
+      }
+    }
+  },
+  "subsdump": {
+    "description": "Manages the SubsDump subtitle provider, a self-hosted Subscene archive.",
+    "settings": {
+      "api_key": {
+        "type": "string",
+        "sensitive": true,
+        "description": "API key of the SubsDump server. Empty when it needs none."
+      },
+      "base_url": {
+        "type": "string",
+        "description": "URL of the SubsDump server. Required by the provider."
+      }
+    }
+  },
+  "subsource": {
+    "description": "Manages the SubSource subtitle provider.",
+    "settings": {
+      "apikey": {
+        "type": "string",
+        "sensitive": true,
+        "description": "API key from the SubSource profile page. Required by the provider."
+      }
+    }
+  },
+  "subsro": {
+    "description": "Manages the Subs.ro subtitle provider (Romanian).",
+    "settings": {
+      "api_key": {
+        "type": "string",
+        "sensitive": true,
+        "description": "Subs.ro API key. Required by the provider."
+      }
+    }
+  },
+  "subsync": {
+    "description": "Manages how Bazarr synchronizes downloaded subtitles with the media.",
+    "settings": {
+      "auto_use_original_language": {
+        "type": "bool",
+        "description": "Whether to synchronize against the audio track in the original language of the series or movie when `force_audio` is off. Without such a track, Bazarr takes its usual reference."
+      },
+      "checker.blacklisted_providers": {
+        "type": "set",
+        "known": [
+          "addic7ed",
+          "altyazidb",
+          "animekalesi",
+          "animesubinfo",
+          "animetosho",
+          "animetosho_net",
+          "assrt",
+          "avistaz",
+          "bayflix",
+          "betaseries",
+          "bsplayer",
+          "cinemaz",
+          "embeddedsubtitles",
+          "greeksubs",
+          "greeksubtitles",
+          "hdbits",
+          "hosszupuska",
+          "jimaku",
+          "karagarga",
+          "ktuvit",
+          "legendasdivx",
+          "legendasnet",
+          "napiprojekt",
+          "napisy24",
+          "nekur",
+          "opensubtitlescom",
+          "pipocas",
+          "prijevodionline",
+          "regielive",
+          "soustitreseu",
+          "subclub",
+          "subdl",
+          "subf2m",
+          "subhd",
+          "subsarr",
+          "subscenter",
+          "subsdump",
+          "subsource",
+          "subsro",
+          "subssabbz",
+          "subsunacs",
+          "subsynchro",
+          "subtis",
+          "subtitlecat",
+          "subtitrarinoi",
+          "subtitriid",
+          "subtitulamostv",
+          "subvault",
+          "subx",
+          "supersubtitles",
+          "titlovi",
+          "titrari",
+          "titulky",
+          "tsukihime",
+          "turkcealtyaziorg",
+          "tvsubtitles",
+          "vladoonmooo",
+          "whisperai",
+          "wizdom",
+          "xsubs",
+          "yavkanet",
+          "yifysubtitles",
+          "zimuku"
+        ],
+        "description": "Subtitle providers whose subtitles Bazarr does not synchronize after download."
+      },
+      "concurrent_syncs": {
+        "type": "int",
+        "min": 1,
+        "description": "Number of synchronizations that run at the same time. They also count toward `concurrent_jobs` of `bazarr_general_configuration`. Each keeps at least one CPU core busy."
+      },
+      "debug": {
+        "type": "bool",
+        "description": "Whether to run synchronization in debug mode, which keeps the files it works on and does not change the subtitles. Applies to the `ffsubsync` engine only; `lapse` ignores it and changes the subtitles."
+      },
+      "engine": {
+        "type": "string",
+        "values": [
+          "ffsubsync",
+          "lapse"
+        ],
+        "description": "Synchronization engine. When Bazarr cannot find or reach `lapse`, it uses `ffsubsync`."
+      },
+      "force_audio": {
+        "type": "bool",
+        "description": "Whether to synchronize against the audio track even when the media has embedded subtitles."
+      },
+      "gss": {
+        "type": "bool",
+        "description": "Whether to search for the best frame rate ratio instead of trying only the common ones. Slower. Applies to the `ffsubsync` engine when `no_fix_framerate` is off."
+      },
+      "lapse_path": {
+        "type": "string",
+        "description": "Path of the `lapse` program on the Bazarr server, used when `lapse_url` is empty. Empty looks for it in `PATH`."
+      },
+      "lapse_url": {
+        "type": "string",
+        "description": "URL of the LAPSE server the `lapse` engine uses. An http or https URL, or empty for none. The server must see the media under the same paths as Bazarr."
+      },
+      "max_offset_seconds": {
+        "type": "int",
+        "values": [
+          60,
+          120,
+          300,
+          600
+        ],
+        "description": "Largest shift, in seconds, the `ffsubsync` engine tries."
+      },
+      "no_fix_framerate": {
+        "type": "bool",
+        "description": "Whether to leave a frame rate that differs between subtitles and media as it is. Applies to the `ffsubsync` engine only."
+      },
+      "quality_max_framerate_deviation": {
+        "type": "float",
+        "values": [
+          0.05,
+          0.1,
+          0.15,
+          0.2,
+          0.3
+        ],
+        "description": "Largest change of the frame rate ratio to accept, as a fraction: `0.1` is 10%. The subtitles stay unchanged when the result is above it. Applies to the `ffsubsync` engine only."
+      },
+      "quality_max_offset_seconds": {
+        "type": "int",
+        "values": [
+          5,
+          10,
+          15,
+          20,
+          30,
+          45,
+          60,
+          120,
+          300,
+          600
+        ],
+        "description": "Largest shift, in seconds, to accept. The subtitles stay unchanged when the result is above it. Applies to the `ffsubsync` engine only."
+      },
+      "quality_min_score": {
+        "type": "float",
+        "values": [
+          0.0,
+          0.1,
+          0.2,
+          0.3,
+          0.4,
+          0.5,
+          0.6,
+          0.7,
+          0.8,
+          0.9,
+          1.0
+        ],
+        "description": "Lowest alignment score to accept. The score has no fixed scale; `0` already refuses results that are clearly wrong. Applies to the `ffsubsync` engine only."
+      },
+      "subsync_movie_threshold": {
+        "type": "int",
+        "min": 0,
+        "max": 100,
+        "description": "Highest score, in percent, of a movie subtitle to synchronize. Used when `use_subsync_movie_threshold` is on."
+      },
+      "subsync_threshold": {
+        "type": "int",
+        "min": 0,
+        "max": 100,
+        "description": "Highest score, in percent, of an episode subtitle to synchronize. Used when `use_subsync_threshold` is on."
+      },
+      "use_original_language": {
+        "type": "bool",
+        "description": "Whether to synchronize against the audio track in the original language of the series or movie instead of the first one when `force_audio` is on."
+      },
+      "use_subsync": {
+        "type": "bool",
+        "description": "Whether to synchronize subtitles after download."
+      },
+      "use_subsync_movie_threshold": {
+        "type": "bool",
+        "description": "Whether to leave movie subtitles that score above `subsync_movie_threshold` as they are."
+      },
+      "use_subsync_threshold": {
+        "type": "bool",
+        "description": "Whether to leave episode subtitles that score above `subsync_threshold` as they are."
+      }
+    }
+  },
+  "subtitlecat": {
+    "description": "Manages the Subtitle Cat subtitle provider.",
+    "settings": {
+      "include_machine_translated": {
+        "type": "bool",
+        "description": "Whether to accept subtitles Subtitle Cat translated by machine."
+      }
+    }
+  },
+  "subx": {
+    "description": "Manages the SubX subtitle provider, which searches Subdivx (Spanish).",
+    "settings": {
+      "api_key": {
+        "type": "string",
+        "sensitive": true,
+        "description": "SubX API key. Required by the provider."
+      }
+    }
+  },
+  "titlovi": {
+    "description": "Manages the Titlovi subtitle provider.",
+    "settings": {
+      "password": {
+        "type": "string",
+        "sensitive": true,
+        "description": "Titlovi password."
+      },
+      "username": {
+        "type": "string",
+        "sensitive": true,
+        "description": "Titlovi username."
+      }
+    }
+  },
+  "titulky": {
+    "description": "Manages the Titulky.com subtitle provider (Czech and Slovak). It needs a VIP account.",
+    "settings": {
+      "approved_only": {
+        "type": "bool",
+        "description": "Whether to ignore subtitles the site has not approved yet."
+      },
+      "password": {
+        "type": "string",
+        "sensitive": true,
+        "description": "Titulky.com password."
+      },
+      "skip_wrong_fps": {
+        "type": "bool",
+        "description": "Whether to ignore subtitles made for another frame rate than the video has."
+      },
+      "username": {
+        "type": "string",
+        "sensitive": true,
+        "description": "Titulky.com username."
+      }
+    }
+  },
+  "translator": {
+    "description": "Manages how Bazarr translates subtitles.",
+    "settings": {
+      "default_score": {
+        "type": "int",
+        "min": 0,
+        "description": "Score, in percent, Bazarr gives to a translated subtitle. A low one makes it look for a better subtitle when `upgrade_manual` of `bazarr_general_configuration` is on."
+      },
+      "gemini_batch_size": {
+        "type": "int",
+        "min": 1,
+        "description": "Number of subtitle lines per request to Gemini. More lines mean fewer requests, but also more timeouts and cut answers."
+      },
+      "gemini_keys": {
+        "type": "set",
+        "sensitive": true,
+        "description": "Gemini API keys. Bazarr takes turns between them."
+      },
+      "gemini_model": {
+        "type": "string",
+        "description": "Gemini model, such as `gemini-2.0-flash`."
+      },
+      "lingarr_timeout": {
+        "type": "int",
+        "min": 1,
+        "description": "Seconds Lingarr may take to translate a whole subtitle file."
+      },
+      "lingarr_token": {
+        "type": "string",
+        "sensitive": true,
+        "description": "Lingarr API key. Empty when the server needs none."
+      },
+      "lingarr_url": {
+        "type": "string",
+        "description": "URL of the Lingarr server, such as `http://lingarr:9876`."
+      },
+      "openai_api_key": {
+        "type": "string",
+        "sensitive": true,
+        "description": "API key for the OpenAI-compatible server. Empty when it needs none."
+      },
+      "openai_base_url": {
+        "type": "string",
+        "description": "API root of the OpenAI-compatible server, such as `http://ollama:11434/v1`."
+      },
+      "openai_batch_size": {
+        "type": "int",
+        "min": 1,
+        "description": "Number of subtitle lines per request to the OpenAI-compatible server."
+      },
+      "openai_model": {
+        "type": "string",
+        "description": "Name of the model on the OpenAI-compatible server."
+      },
+      "openai_timeout": {
+        "type": "int",
+        "min": 1,
+        "description": "Seconds to wait for an answer from the OpenAI-compatible server."
+      },
+      "translate_fallback_enabled": {
+        "type": "bool",
+        "description": "Whether to download a subtitle in `translate_fallback_source_language` and translate it when the wanted language is not available."
+      },
+      "translate_fallback_source_language": {
+        "type": "string",
+        "description": "Two-letter code of the language to translate from, such as `en`. Used when `translate_fallback_enabled` is on."
+      },
+      "translator_info": {
+        "type": "bool",
+        "description": "Whether to start a translated subtitle with a line that says it was translated and by what."
+      },
+      "translator_type": {
+        "type": "string",
+        "description": "Translation service: `google_translate`, `gemini`, `lingarr` or `openai_compatible`. Bazarr stores any other value and translations then fail."
+      }
+    }
+  },
+  "turkcealtyaziorg": {
+    "description": "Manages the Turkcealtyazi.org subtitle provider (Turkish). Servers outside Turkey need both settings.",
+    "settings": {
+      "cookies": {
+        "type": "string",
+        "sensitive": true,
+        "description": "Cookie header of a browser session on the site, as `name=value` pairs separated by semicolons. It must hold the `cf_clearance` cookie."
+      },
+      "user_agent": {
+        "type": "string",
+        "description": "User agent of the browser the cookies come from. The site may refuse the cookies with another one."
+      }
+    }
+  },
+  "whisperai": {
+    "description": "Manages the Whisper provider, which generates subtitles from the audio track.",
+    "settings": {
+      "endpoint": {
+        "type": "string",
+        "description": "URL of the Whisper ASR web service, such as `http://whisper:9000`."
+      },
+      "loglevel": {
+        "type": "string",
+        "values": [
+          "DEBUG",
+          "INFO",
+          "WARNING",
+          "ERROR",
+          "CRITICAL"
+        ],
+        "description": "Lowest level of the messages the provider writes to the Bazarr log."
+      },
+      "pass_video_name": {
+        "type": "bool",
+        "description": "Whether to send the path of the video to the Whisper service, for its log."
+      },
+      "response": {
+        "type": "int",
+        "min": 1,
+        "description": "Seconds to wait for the connection to the Whisper service."
+      },
+      "timeout": {
+        "type": "int",
+        "min": 1,
+        "description": "Seconds to wait for a transcription or translation. Long videos on slow hardware need more."
+      }
+    }
+  },
+  "xsubs": {
+    "description": "Manages the XSubs subtitle provider (Greek).",
+    "settings": {
+      "password": {
+        "type": "string",
+        "sensitive": true,
+        "description": "XSubs password."
+      },
+      "username": {
+        "type": "string",
+        "sensitive": true,
+        "description": "XSubs username."
+      }
+    }
+  }
+}

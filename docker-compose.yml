@@ -1,0 +1,16 @@
+# Copyright ThePhaseless 2026
+# SPDX-License-Identifier: MPL-2.0
+
+services:
+  bazarr:
+    image: linuxserver/bazarr:${BAZARR_VERSION:?pass --env-file internal/provider/supported_bazarr_version.env}
+    ports:
+      - "127.0.0.1:6767:6767"
+    environment:
+      # A key for this throwaway server only. @str keeps Bazarr from reading it as a number.
+      DYNACONF_AUTH__APIKEY: "@str 0123456789abcdef0123456789abcdef"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "-H", "X-API-KEY: 0123456789abcdef0123456789abcdef", "http://localhost:6767/api/system/settings"]
+      interval: 2s
+      timeout: 5s
+      retries: 60
